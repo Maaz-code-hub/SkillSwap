@@ -1,0 +1,17 @@
+{
+  "name": "skillswap-street",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SkillSwap Street: AI Co-Founder for Neighborhood Micro-Businesses",
+  "scripts": {
+    "dev:backend": ".venv/bin/uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -n API,WEB -c yellow,cyan \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "seed": ".venv/bin/python -m backend.seed",
+    "test:backend": ".venv/bin/pytest -v backend/tests/test_api.py",
+    "build": "npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -1,0 +1,24 @@
+# Antigravity Workspace Rules — SkillSwap Street
+
+## Mandatory Prompt History & Audit Trail Protocol
+Every AI coding assistant working in this repository MUST maintain the team prompt audit trail in `Prompt History/`:
+- `Prompt History/MK.md` — MuhammadMaaz Kole
+- `Prompt History/RJ.md` — Rashmi Jiddi
+- `Prompt History/AK.md` — Mohammed Arsh Kotwal
+
+On every turn where code, configuration, or documentation is created or modified:
+1. Append the exact verbatim prompt/instruction to the active contributor's logbook (`MK.md`, `RJ.md`, or `AK.md`) using the format:
+   ```markdown
+   ## [YYYY-MM-DD HH:MM] | Sprint/Task Title
+
+   - **Prompt Used:** (Exact verbatim prompt or instruction executed)
+   - **Files Created/Modified:** (List of files touched)
+   - **Outcome & Verification:** (Build/test status)
+   ```
+2. Update the summary table at the top of that logbook.
+3. Verify all backend (`pytest`) and frontend (`npm run build`) checks pass before logging the final outcome.
+
+## Architecture Guardrails
+- Keep zero-friction local execution intact (`./start.sh` / `npm run dev`).
+- Never break Groq Smart Fallback / Demo Mode when `GROQ_API_KEY` is absent or rate-limited.
+- Preserve SQLite auto-seeding idempotency in `backend/seed.py`.

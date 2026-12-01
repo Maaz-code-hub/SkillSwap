@@ -1,0 +1,16 @@
+# SkillSwap Street — Mandatory AI Assistant Prompt Audit Rule
+
+On EVERY prompt/turn from a team member, BEFORE concluding your response:
+1. Identify the active team member (`MK` = MuhammadMaaz Kole, `RJ` = Rashmi Jiddi, `AK` = Mohammed Arsh Kotwal). If unknown, ask or infer from context/git author.
+2. Append a new entry to `Prompt History/<INITIALS>.md` (`Prompt History/MK.md`, `Prompt History/RJ.md`, or `Prompt History/AK.md`) and update its summary table.
+3. Use this exact Markdown structure:
+
+```markdown
+## [YYYY-MM-DD HH:MM] | Sprint/Task Title
+
+- **Prompt Used:** (Exact verbatim prompt or instruction executed)
+- **Files Created/Modified:** (List of files touched with brief diff summary)
+- **Outcome & Verification:** (Build/test status and command results)
+```
+
+Never skip this step when writing or modifying application code, configs, or tests.
